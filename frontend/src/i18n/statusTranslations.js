@@ -1,0 +1,35 @@
+const urduStatuses = {
+  Pending: 'زیر التوا',
+  Confirmed: 'تصدیق شدہ',
+  Processing: 'پروسیسنگ',
+  Preparing: 'تیاری جاری',
+  Shipped: 'بھیج دیا گیا',
+  'In Transit': 'راستے میں',
+  Delivered: 'ڈیلیور شدہ',
+  Completed: 'مکمل',
+  Cancelled: 'منسوخ',
+  Canceled: 'منسوخ',
+  Failed: 'ناکام',
+  Refunded: 'رقم واپس',
+  Paid: 'ادا شدہ',
+  Unpaid: 'غیر ادا شدہ',
+  Active: 'فعال',
+  Inactive: 'غیر فعال',
+  Present: 'حاضر',
+  Absent: 'غیر حاضر',
+  Leave: 'چھٹی',
+  Terminated: 'ختم شدہ',
+  Approved: 'منظور شدہ',
+  Rejected: 'مسترد',
+  Overdue: 'تاخیر شدہ',
+  Healthy: 'صحت مند',
+  Sick: 'بیمار',
+  Critical: 'تشویشناک',
+  Recovering: 'بحال ہو رہا ہے',
+  Sold: 'فروخت شدہ',
+  Deceased: 'مردہ',
+};
+
+export const translateStatusLabel = (status, language = 'en') => (
+  language === 'ur' ? (urduStatuses[status] || status) : status
+);

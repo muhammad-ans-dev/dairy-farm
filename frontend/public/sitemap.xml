@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://shop.abdullahsdairyfarm.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shop.abdullahsdairyfarm.com/" />
+    <xhtml:link rel="alternate" hreflang="ur" href="https://shop.abdullahsdairyfarm.com/ur" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shop.abdullahsdairyfarm.com/" />
+    <lastmod>2026-06-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://shop.abdullahsdairyfarm.com/ur</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shop.abdullahsdairyfarm.com/" />
+    <xhtml:link rel="alternate" hreflang="ur" href="https://shop.abdullahsdairyfarm.com/ur" />
+    <lastmod>2026-06-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://shop.abdullahsdairyfarm.com/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shop.abdullahsdairyfarm.com/about" />
+    <xhtml:link rel="alternate" hreflang="ur" href="https://shop.abdullahsdairyfarm.com/ur/about" />
+    <lastmod>2026-06-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://shop.abdullahsdairyfarm.com/ur/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shop.abdullahsdairyfarm.com/about" />
+    <xhtml:link rel="alternate" hreflang="ur" href="https://shop.abdullahsdairyfarm.com/ur/about" />
+    <lastmod>2026-06-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://shop.abdullahsdairyfarm.com/shop</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shop.abdullahsdairyfarm.com/shop" />
+    <xhtml:link rel="alternate" hreflang="ur" href="https://shop.abdullahsdairyfarm.com/ur/shop" />
+    <lastmod>2026-06-21</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://shop.abdullahsdairyfarm.com/ur/shop</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shop.abdullahsdairyfarm.com/shop" />
+    <xhtml:link rel="alternate" hreflang="ur" href="https://shop.abdullahsdairyfarm.com/ur/shop" />
+    <lastmod>2026-06-21</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://shop.abdullahsdairyfarm.com/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shop.abdullahsdairyfarm.com/contact" />
+    <xhtml:link rel="alternate" hreflang="ur" href="https://shop.abdullahsdairyfarm.com/ur/contact" />
+    <lastmod>2026-06-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://shop.abdullahsdairyfarm.com/ur/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shop.abdullahsdairyfarm.com/contact" />
+    <xhtml:link rel="alternate" hreflang="ur" href="https://shop.abdullahsdairyfarm.com/ur/contact" />
+    <lastmod>2026-06-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://shop.abdullahsdairyfarm.com/help</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shop.abdullahsdairyfarm.com/help" />
+    <xhtml:link rel="alternate" hreflang="ur" href="https://shop.abdullahsdairyfarm.com/ur/help" />
+    <lastmod>2026-06-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://shop.abdullahsdairyfarm.com/ur/help</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shop.abdullahsdairyfarm.com/help" />
+    <xhtml:link rel="alternate" hreflang="ur" href="https://shop.abdullahsdairyfarm.com/ur/help" />
+    <lastmod>2026-06-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://shop.abdullahsdairyfarm.com/cookies</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shop.abdullahsdairyfarm.com/cookies" />
+    <xhtml:link rel="alternate" hreflang="ur" href="https://shop.abdullahsdairyfarm.com/ur/cookies" />
+    <lastmod>2026-06-21</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://shop.abdullahsdairyfarm.com/ur/cookies</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shop.abdullahsdairyfarm.com/cookies" />
+    <xhtml:link rel="alternate" hreflang="ur" href="https://shop.abdullahsdairyfarm.com/ur/cookies" />
+    <lastmod>2026-06-21</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+</urlset>

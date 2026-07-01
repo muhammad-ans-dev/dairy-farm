@@ -1,0 +1,49 @@
+{
+  "name": "frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --mode storefront",
+    "dev:storefront": "vite --mode storefront",
+    "dev:admin": "vite --mode admin",
+    "build": "npm run build:storefront && npm run build:admin",
+    "build:storefront": "vite build --mode storefront",
+    "build:admin": "vite build --mode admin",
+    "check:i18n": "node scripts/check-customer-translations.mjs",
+    "check:language-routes": "node scripts/check-language-routes.mjs",
+    "check:navigation": "node scripts/check-customer-navigation.mjs",
+    "check:checkout-payment": "node scripts/check-checkout-payment.mjs",
+    "check:promo-popup": "node scripts/check-promo-popup.mjs",
+    "check:admin-i18n": "node scripts/check-admin-translations.mjs",
+    "lint": "eslint .",
+    "preview": "vite preview --mode storefront",
+    "preview:storefront": "vite preview --mode storefront",
+    "preview:admin": "vite preview --mode admin"
+  },
+  "dependencies": {
+    "@react-oauth/google": "^0.13.5",
+    "@tailwindcss/vite": "^4.2.1",
+    "axios": "^1.13.6",
+    "framer-motion": "^12.38.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-hook-form": "^7.71.2",
+    "react-router-dom": "^7.13.1",
+    "react-toastify": "^11.0.5",
+    "recharts": "^3.8.0",
+    "tailwindcss": "^4.2.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.1",
+    "eslint": "^9.39.1",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.4.24",
+    "globals": "^16.5.0",
+    "vite": "^8.0.16"
+  }
+}

@@ -1,0 +1,34 @@
+User-agent: *
+Allow: /
+
+Disallow: /admin
+Disallow: /admin/
+Disallow: /admin/*
+
+Disallow: /login
+Disallow: /signup
+Disallow: /forgot-password
+Disallow: /verify-otp
+Disallow: /reset-password
+Disallow: /change-password
+
+Disallow: /favorites
+Disallow: /checkout
+Disallow: /orders/
+Disallow: /profile
+Disallow: /shop/cart
+Disallow: /support/help
+Disallow: /ur/login
+Disallow: /ur/signup
+Disallow: /ur/forgot-password
+Disallow: /ur/verify-otp
+Disallow: /ur/reset-password
+Disallow: /ur/change-password
+Disallow: /ur/favorites
+Disallow: /ur/checkout
+Disallow: /ur/orders/
+Disallow: /ur/profile
+Disallow: /ur/shop/cart
+Disallow: /ur/support/help
+
+Sitemap: https://shop.abdullahsdairyfarm.com/sitemap.xml

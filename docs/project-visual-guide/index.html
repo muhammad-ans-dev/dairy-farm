@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive architecture and workflow guide for the Abdullah Dairy Farm MERN project.">
+  <title>Dairy Farm Project — Visual Architecture Guide</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Go to overview">
+      <span class="brand-mark">DF</span>
+      <span>
+        <strong>Dairy Farm</strong>
+        <small>Project Map</small>
+      </span>
+    </a>
+
+    <nav class="topnav" aria-label="Guide sections">
+      <a href="#architecture">Architecture</a>
+      <a href="#pipeline">Processing</a>
+      <a href="#workflows">Workflows</a>
+      <a href="#connections">Files</a>
+      <a href="#deployment">Deployment</a>
+    </nav>
+
+    <div class="top-actions">
+      <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle color theme">
+        <span class="theme-icon">◐</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero section-shell">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> Real codebase map • 22 June 2026</p>
+        <h1>How your Dairy Farm project <em>actually works</em></h1>
+        <p class="hero-lead">
+          A visual guide to the two React applications, Express API, MongoDB models,
+          security layers, role rules, core business workflows, and production deployment.
+        </p>
+
+        <div class="hero-actions">
+          <a class="primary-button" href="#workflows">Explore core workflows <span>→</span></a>
+          <a class="secondary-button" href="#connections">Trace file connections</a>
+        </div>
+
+        <div class="legend" aria-label="Layer color legend">
+          <span><i class="dot ui"></i> UI</span>
+          <span><i class="dot service"></i> Service</span>
+          <span><i class="dot api"></i> API</span>
+          <span><i class="dot logic"></i> Logic</span>
+          <span><i class="dot data"></i> Data</span>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="Project overview">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="hero-core">
+          <span class="core-label">MERN</span>
+          <strong>Dairy Farm</strong>
+          <small>Operations + Store</small>
+        </div>
+        <div class="satellite satellite-store">
+          <span>01</span>
+          <strong>Storefront</strong>
+          <small>React • :5173</small>
+        </div>
+        <div class="satellite satellite-admin">
+          <span>02</span>
+          <strong>Admin</strong>
+          <small>React • :5174</small>
+        </div>
+        <div class="satellite satellite-api">
+          <span>03</span>
+          <strong>API</strong>
+          <small>Express • :5000</small>
+        </div>
+        <div class="satellite satellite-db">
+          <span>04</span>
+          <strong>MongoDB</strong>
+          <small>30 models</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip section-shell" aria-label="Project statistics">
+      <article><strong>2</strong><span>separate frontend builds</span></article>
+      <article><strong>92</strong><span>page components</span></article>
+      <article><strong>23</strong><span>frontend services</span></article>
+      <article><strong>28</strong><span>API route modules</span></article>
+      <article><strong>28</strong><span>controllers</span></article>
+      <article><strong>30</strong><span>MongoDB models</span></article>
+    </section>
+
+    <section class="content-section section-shell" id="architecture">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span></span> Overall architecture</p>
+          <h2>One project, two interfaces, one business engine</h2>
+        </div>
+        <p>
+          The storefront and admin dashboard are compiled separately, but both communicate
+          with the same Express API and MongoDB database.
+        </p>
+      </div>
+
+      <div class="architecture-map">
+        <div class="architecture-lane users-lane">
+          <p class="lane-title">People</p>
+          <div class="arch-card compact customer">
+            <span class="card-index">A</span>
+            <strong>Customer</strong>
+            <small>Shop, checkout, profile, reviews</small>
+          </div>
+          <div class="arch-card compact staff">
+            <span class="card-index">B</span>
+            <strong>Owner / Manager</strong>
+            <small>Farm operations and reports</small>
+          </div>
+        </div>
+
+        <div class="flow-arrow horizontal"><span>HTTP</span></div>
+
+        <div class="architecture-lane frontend-lane">
+          <p class="lane-title">Frontend layer</p>
+          <div class="arch-card ui-card">
+            <span class="file-tag">Vite target: storefront</span>
+            <strong>StorefrontApp.jsx</strong>
+            <small>English + Urdu public and customer routes</small>
+            <code>frontend/src/apps/storefront/</code>
+          </div>
+          <div class="arch-card ui-card">
+            <span class="file-tag">Vite target: admin</span>
+            <strong>AdminApp.jsx</strong>
+            <small>Owner and manager dashboard routes</small>
+            <code>frontend/src/apps/admin/</code>
+          </div>
+          <div class="arch-card shared-card">
+            <span class="file-tag">Shared client core</span>
+            <strong>Contexts + services + api.js</strong>
+            <small>State, auth, CSRF, cookies, requests, errors</small>
+          </div>
+        </div>
+
+        <div class="flow-arrow horizontal"><span>/api</span></div>
+
+        <div class="architecture-lane backend-lane">
+          <p class="lane-title">Backend layer</p>
+          <div class="arch-card api-card">
+            <span class="file-tag">Entry point</span>
+            <strong>backend/server.js</strong>
+            <small>Security middleware, API mounts, static storefront</small>
+          </div>
+          <div class="mini-stack">
+            <div><b>Routes</b><span>URL + role gates</span></div>
+            <div><b>Controllers</b><span>Business rules</span></div>
+            <div><b>Utilities</b><span>Shared domain logic</span></div>
+          </div>
+        </div>
+
+        <div class="flow-arrow horizontal"><span>Mongoose</span></div>
+
+        <div class="architecture-lane data-lane">
+          <p class="lane-title">Data + integrations</p>
+          <div class="arch-card data-card">
+            <span class="file-tag">Primary persistence</span>
+            <strong>MongoDB</strong>
+            <small>Users, animals, orders, finance, HR, content</small>
+          </div>
+          <div class="integration-row">
+            <span>SMTP email</span>
+            <span>Google OAuth</span>
+            <span>Receipt storage</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout important-callout">
+        <span class="callout-icon">!</span>
+        <div>
+          <strong>The active frontend entry is selected at build time.</strong>
+          <p>
+            <code>main.jsx</code> imports <code>@app/bootstrap</code>. In
+            <code>vite.config.js</code>, that alias points to either the storefront or admin
+            bootstrap. The combined <code>frontend/src/App.jsx</code> is not imported by the
+            current split builds.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section dark-section" id="pipeline">
+      <div class="section-shell">
+        <div class="section-heading light-heading">
+          <div>
+            <p class="eyebrow"><span></span> Universal processing pattern</p>
+            <h2>What happens after a user clicks a button?</h2>
+          </div>
+          <p>Almost every feature follows this same request-and-response chain.</p>
+        </div>
+
+        <div class="pipeline" id="pipelineSteps">
+          <article class="pipeline-step active">
+            <span>01</span>
+            <b>React page</b>
+            <small>Collects user input and displays state</small>
+            <code>pages/**/*.jsx</code>
+          </article>
+          <i>→</i>
+          <article class="pipeline-step">
+            <span>02</span>
+            <b>Feature service</b>
+            <small>Builds the endpoint request</small>
+            <code>services/*Service.js</code>
+          </article>
+          <i>→</i>
+          <article class="pipeline-step">
+            <span>03</span>
+            <b>Axios core</b>
+            <small>Adds session scope + CSRF token</small>
+            <code>services/api.js</code>
+          </article>
+          <i>→</i>
+          <article class="pipeline-step">
+            <span>04</span>
+            <b>Express middleware</b>
+            <small>CORS, Helmet, rate limit, auth</small>
+            <code>server.js + middleware/</code>
+          </article>
+          <i>→</i>
+          <article class="pipeline-step">
+            <span>05</span>
+            <b>Route module</b>
+            <small>Matches URL and checks role</small>
+            <code>routes/*.js</code>
+          </article>
+          <i>→</i>
+          <article class="pipeline-step">
+            <span>06</span>
+            <b>Controller</b>
+            <small>Validates and runs business logic</small>
+            <code>controllers/*.js</code>
+          </article>
+          <i>→</i>
+          <article class="pipeline-step">
+            <span>07</span>
+            <b>Mongoose models</b>
+            <small>Reads or writes MongoDB documents</small>
+            <code>models/*.js</code>
+          </article>
+        </div>
+
+        <div class="pipeline-footer">
+          <button class="trace-button" id="playPipeline" type="button">
+            <span class="play-symbol">▶</span> Animate one request
+          </button>
+          <p><b>Response path:</b> MongoDB → controller JSON → Axios → React state → refreshed screen</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section section-shell" id="workflows">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span></span> Specific business workflows</p>
+          <h2>Follow the important work from screen to database</h2>
+        </div>
+        <p>Select a feature to inspect its exact processing sequence and side effects.</p>
+      </div>
+
+      <div class="workflow-layout">
+        <div class="workflow-menu" id="workflowMenu" role="tablist" aria-label="Core workflows"></div>
+        <div class="workflow-detail" id="workflowDetail"></div>
+      </div>
+    </section>
+
+    <section class="content-section soft-section" id="connections">
+      <div class="section-shell">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span></span> File connection explorer</p>
+            <h2>See which files cooperate for each module</h2>
+          </div>
+          <div class="module-search-wrap">
+            <label for="moduleSearch">Find module</label>
+            <input id="moduleSearch" type="search" placeholder="Try: order, animal, salary…" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="module-chips" id="moduleChips"></div>
+        <div class="connection-panel" id="connectionPanel"></div>
+      </div>
+    </section>
+
+    <section class="content-section section-shell" id="data">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span></span> Data relationships</p>
+          <h2>Collections are connected, not isolated</h2>
+        </div>
+        <p>These linked records make profile pages, reports, auditing, and synchronized updates possible.</p>
+      </div>
+
+      <div class="relationship-grid">
+        <article class="relationship-card">
+          <div class="relationship-title"><span class="relation-icon">O</span><b>Commerce cluster</b></div>
+          <div class="relation-map">
+            <strong>Order</strong>
+            <span>references → User, Branch, Product</span>
+            <div class="relation-children">
+              <b>Payment</b><b>Delivery</b><b>Feedback</b>
+            </div>
+          </div>
+          <p>One checkout creates the order and normally creates its payment and delivery records together.</p>
+        </article>
+
+        <article class="relationship-card">
+          <div class="relationship-title"><span class="relation-icon">A</span><b>Animal cluster</b></div>
+          <div class="relation-map">
+            <strong>Animal</strong>
+            <span>belongs to → Branch</span>
+            <div class="relation-children">
+              <b>MilkRecord</b><b>HealthRecord</b><b>Vaccination</b><b>Transaction</b>
+            </div>
+          </div>
+          <p>Animal profile data is assembled from several collections in one controller response.</p>
+        </article>
+
+        <article class="relationship-card">
+          <div class="relationship-title"><span class="relation-icon">I</span><b>Inventory cluster</b></div>
+          <div class="relation-map">
+            <strong>Inventory</strong>
+            <span>links → Vendor, Branch</span>
+            <div class="relation-children">
+              <b>InventoryMovement</b><b>Expense</b><b>Notification</b>
+            </div>
+          </div>
+          <p>Stock changes create audit history; purchases also synchronize a financial expense.</p>
+        </article>
+
+        <article class="relationship-card">
+          <div class="relationship-title"><span class="relation-icon">H</span><b>People cluster</b></div>
+          <div class="relation-map">
+            <strong>Employee</strong>
+            <span>belongs to → Branch</span>
+            <div class="relation-children">
+              <b>Attendance</b><b>Salary</b><b>SalaryAdvance</b>
+            </div>
+          </div>
+          <p>The employee profile aggregates operational history and calculated totals.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="content-section permissions-section">
+      <div class="section-shell">
+        <div class="section-heading light-heading">
+          <div>
+            <p class="eyebrow"><span></span> Role and scope model</p>
+            <h2>Who can do what?</h2>
+          </div>
+          <p>Authorization is enforced again on the backend—even when the UI hides a link.</p>
+        </div>
+
+        <div class="permission-table-wrap">
+          <table class="permission-table">
+            <thead>
+              <tr><th>Capability</th><th>Customer</th><th>Manager</th><th>Owner</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Shop, cart, checkout, own orders</td><td class="yes">Full</td><td class="muted">—</td><td class="muted">—</td></tr>
+              <tr><td>Animals, inventory, expenses, vendors</td><td class="muted">—</td><td class="scope">Own branch</td><td class="yes">All branches</td></tr>
+              <tr><td>Employees and attendance</td><td class="muted">—</td><td class="scope">Own branch</td><td class="yes">All branches</td></tr>
+              <tr><td>Salary records</td><td class="muted">—</td><td class="scope">View branch</td><td class="yes">Create / edit</td></tr>
+              <tr><td>Users, branches, website publishing</td><td class="muted">—</td><td class="muted">No</td><td class="yes">Owner only</td></tr>
+              <tr><td>Reports and dashboard analytics</td><td class="muted">—</td><td class="scope">Branch scoped</td><td class="yes">Farm wide</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="scope-explainer">
+          <strong>Manager scoping path</strong>
+          <span>admin cookie</span><i>→</i>
+          <span>auth.js loads User + branch</span><i>→</i>
+          <span>accessScope.js builds branch query</span><i>→</i>
+          <span>controller returns only assigned branch data</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section section-shell" id="deployment">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span></span> Build and deployment workflow</p>
+          <h2>Development code becomes two production targets</h2>
+        </div>
+        <p>The shop deployment is a Node application; the admin deployment is a static Vite bundle.</p>
+      </div>
+
+      <div class="deployment-map">
+        <div class="deploy-source">
+          <span>Source</span>
+          <strong>npm run build</strong>
+          <code>frontend/vite.config.js</code>
+        </div>
+        <div class="deploy-split"><span>build:storefront</span><span>build:admin</span></div>
+        <div class="deploy-target shop-target">
+          <span>Shop Node app</span>
+          <strong>frontend/dist-storefront</strong>
+          <i>copied into</i>
+          <strong>backend/public</strong>
+          <p><code>backend/server.js</code> serves the storefront and <code>/api</code>.</p>
+        </div>
+        <div class="deploy-target admin-target">
+          <span>Admin static app</span>
+          <strong>frontend/dist-admin</strong>
+          <i>uploaded to</i>
+          <strong>admin subdomain</strong>
+          <p>Its Axios base URL sends API requests to the shop-hosted backend.</p>
+        </div>
+      </div>
+
+      <div class="deploy-checks">
+        <article><span>1</span><b>Environment</b><p>Production URLs, CORS origins, JWT secret, Mongo URI, SMTP.</p></article>
+        <article><span>2</span><b>Rewrites</b><p>Storefront blocks <code>/admin</code>; admin keeps SPA route fallback.</p></article>
+        <article><span>3</span><b>SEO output</b><p>Storefront gets sitemap; admin gets <code>Disallow: /</code>.</p></article>
+        <article><span>4</span><b>Health check</b><p><code>/api/health</code> must report database connected.</p></article>
+      </div>
+    </section>
+
+    <section class="content-section final-section section-shell" id="important">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span></span> Core points to remember</p>
+          <h2>The project’s most important design decisions</h2>
+        </div>
+      </div>
+      <div class="insight-grid" id="insightGrid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <strong>Dairy Farm Project Visual Guide</strong>
+      <span>Generated from the current repository structure and code paths.</span>
+    </div>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
